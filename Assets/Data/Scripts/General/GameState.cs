@@ -7,6 +7,7 @@ public class GameState : MonoBehaviour
     public bool playerCanMove = true;
     public bool playerDead = false;
     public WeaponData currentWeapon;
+    public WeaponData[] weaponDatas = new WeaponData[4];
     public bool cameraCanMove = true;
 
     void Awake()

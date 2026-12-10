@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   weaponName: WavePistol
   projectileName: Bullet
-  cooldown: 0.1
+  cooldown: 1
   damage: 10
   projectileSprite: {fileID: 21300000, guid: facf2a5c97c1a6346ab0d6e290c1f865, type: 3}
   projectileSpeed: 10
   trajectory: {fileID: 11400000, guid: 157fcf46479cf6d4d9fef67fbe90ebe0, type: 2}
-  lifeTime: 3
+  lifeTime: 1
   onHitDestroy: 1
