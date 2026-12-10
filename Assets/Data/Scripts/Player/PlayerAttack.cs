@@ -5,7 +5,7 @@ public class PlayerAttack : MonoBehaviour
 {
     [SerializeField] private Vector3 offset;
     [SerializeField] private GameObject weapon;
-    [SerializeField] private ProjectileSetting projevtilePrefab;
+    [SerializeField] private ProjectileSetting projectilePrefab;
 
     private InputAction attack;
     private float lastAttack;
@@ -29,8 +29,9 @@ public class PlayerAttack : MonoBehaviour
     {
         if (attack.IsPressed() && !GameState.Instance.playerDead && lastAttack < 0)
         {
+            if (GameState.Instance.currentWeapon == null) return;
             lastAttack = GameState.Instance.currentWeapon.cooldown;
-            ProjectileSetting projectileSetting = Instantiate(projevtilePrefab, weapon.transform.TransformPoint(offset), transform.rotation);
+            ProjectileSetting projectileSetting = Instantiate(projectilePrefab, weapon.transform.TransformPoint(offset), transform.rotation);
             projectileSetting.Setup(GameState.Instance.currentWeapon);
         }
         lastAttack -= Time.deltaTime;

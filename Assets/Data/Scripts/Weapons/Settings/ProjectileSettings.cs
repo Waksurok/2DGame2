@@ -1,50 +1,51 @@
 using UnityEngine;
-public enum ProjectileDirection {None, Ahead}
+public enum ProjectileDirection {None, Ahead, Waves}
 public class ProjectileSetting : MonoBehaviour
 {
     [SerializeField] private GameObject visual;
     [SerializeField] private GameObject hitbox;
     private Rigidbody2D rb;
+    private ProjectileState state;
     private WeaponData weaponData1;
-    private float lifeTime;
 
     void Awake()
     {
         rb = gameObject.GetComponent<Rigidbody2D>();
     }
-    void Start()
+    void FixedUpdate()
     {
-        if(weaponData1.direction == ProjectileDirection.Ahead)
-        {
-            rb.linearVelocity = transform.up * weaponData1.projectileSpeed;
-        }
-    }
-    void Update()
-    {
-        if (lifeTime < 0)
-        {
-            Destroy(gameObject);
-        }
-        lifeTime -= Time.deltaTime;
+        state.time += Time.fixedDeltaTime;
+        state.position = rb.position;
+        state.velocity = rb.linearVelocity;
+
+        rb.linearVelocity = weaponData1.trajectory.GetVelocity(state);
     }
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if(collision.gameObject.tag == "Enemy")
+        if(collision.gameObject.CompareTag("Enemy"))
         {
             Destroy(collision.gameObject);
+            Destroy(gameObject, 0.1f);
         }
-        if (weaponData1.isDestroyWhenTouchItself)
+        if (weaponData1.onHitDestroy && !collision.gameObject.CompareTag("Enemy"))
             Destroy(gameObject);
     }
 
     public void Setup(WeaponData weaponData)
     {
         weaponData1 = weaponData;
+        gameObject.name = weaponData.projectileName;
         SpriteRenderer spriteRenderer = visual.GetComponent<SpriteRenderer>();
         spriteRenderer.sprite = weaponData.projectileSprite;
         CircleCollider2D hitboxCollider = hitbox.GetComponent<CircleCollider2D>();
         hitboxCollider.radius = spriteRenderer.sprite.bounds.size.x/2;
-        lifeTime = weaponData.lifeTime;
+        state = new ProjectileState
+        {
+            forward = transform.up,
+            side = transform.right,
+            speed = weaponData.projectileSpeed
+        };
+        Destroy(gameObject, weaponData.lifeTime);
     }
 }

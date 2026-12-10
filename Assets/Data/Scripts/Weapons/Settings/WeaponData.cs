@@ -4,11 +4,12 @@ using UnityEngine;
 public class WeaponData : ScriptableObject
 {
     public string weaponName;
+    public string projectileName;
     public float cooldown;
     public float damage;
     public Sprite projectileSprite;
     public float projectileSpeed;
-    public ProjectileDirection direction;
+    public TrajectoryData trajectory;
     public float lifeTime;
-    public bool isDestroyWhenTouchItself;
+    public bool onHitDestroy;
 }
